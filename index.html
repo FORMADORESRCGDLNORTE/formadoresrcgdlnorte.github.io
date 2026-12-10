@@ -44,6 +44,13 @@
       return;
     }
     limpia();
+    // Android (y computadoras con Chrome o Edge): el aviso de instalar se guarda para el botón «Instalar la app». Se escucha
+    // desde aquí porque puede llegar antes de que termine de cargar la página.
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      window.AVISO_INSTALAR = e;
+      document.dispatchEvent(new Event('se-puede-instalar'));
+    });
   })();
 </script>
 <style>
@@ -74,6 +81,27 @@
   .paso .q { flex: none; min-width: 72px; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--rojo); padding-top: 2px; }
   .paso span { font-size: 15px; line-height: 1.42; }
   .nota { font-size: 13.5px; color: var(--gris); margin-top: 14px; }
+  [hidden] { display: none !important; }
+  button.boton { width: 100%; border: 0; font-family: inherit; cursor: pointer; -webkit-appearance: none; appearance: none; }
+  .boton.secundario { margin-top: 14px; padding: 14px; font-size: 16px; background: #fff; color: var(--rojo); box-shadow: inset 0 0 0 2px var(--rojo); }
+  .boton.secundario:active { background: #F6EBED; }
+  .linea { margin: 0; font-size: 15px; line-height: 1.42; }
+  .mini { margin: 10px 0 0; font-size: 13.5px; line-height: 1.4; color: var(--gris); }
+  .hecho { margin: 0; display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.42; }
+  .hecho::before { content: "✓"; flex: none; width: 24px; height: 24px; border-radius: 50%; background: #1F7A4D; color: #fff; font-size: 14px;
+    font-weight: 800; display: grid; place-items: center; margin-top: -1px; }
+  /* Pasos del iPhone, numerados, con el dibujo de cada botón de Safari */
+  ol.pasos-n { list-style: none; margin: 0; padding: 0; counter-reset: paso; }
+  ol.pasos-n li { counter-increment: paso; display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-top: 1px solid #E7E7E7;
+    font-size: 15px; line-height: 1.5; }
+  ol.pasos-n li:first-child { border-top: 0; padding-top: 0; }
+  ol.pasos-n li::before { content: counter(paso); flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--rojo); color: #fff;
+    font-size: 13px; font-weight: 800; display: grid; place-items: center; margin-top: -1px; }
+  .tecla { display: inline-grid; place-items: center; width: 26px; height: 22px; border-radius: 6px; background: #EFEFF1; color: #1C1C1E;
+    vertical-align: -5px; margin: 0 1px; }
+  .tecla svg { width: 16px; height: 16px; display: block; }
+  .link-a-mano { display: block; width: 100%; margin-top: 10px; padding: 10px 12px; border: 1px solid #D6D6D6; border-radius: 10px; background: #FAFAFA;
+    font: 15px/1.3 "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--texto); }
   .marca { position: relative; z-index: 1; background: #767676; color: #fff; text-align: center; font-size: 11px; letter-spacing: .02em; padding: 10px 16px; }
   /* Como app (desde el ícono): solo la app, en pantalla completa. */
   .cargando { display: none; }
@@ -96,6 +124,19 @@
   @keyframes carga-gira { to { transform: rotate(360deg); } }
   @media (prefers-reduced-motion: reduce) { .carga-aro { animation-duration: 2.4s; } }
   #app { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: calc(100dvh - env(safe-area-inset-bottom, 0px)); border: 0; background: transparent; z-index: 2; }
+  /* Ya abierta, la pantalla de carga se aparta del todo (y deja de girar) */
+  .como-app .cargando.fuera { display: none; }
+  /* Sin internet: el mismo logo, quieto, con «Sin conexión» y «Reintentar» */
+  .como-app .cargando.sin-red-on { align-content: center; gap: 24px; padding: 24px; }
+  .cargando.sin-red-on .carga-aro { animation: none; }
+  .cargando.sin-red-on .carga-aro .arco, .cargando.sin-red-on .oculto { display: none; }
+  .sin-red { width: 100%; max-width: 330px; text-align: center; }
+  .sin-red b { display: block; font-size: 21px; font-weight: 800; color: var(--texto); }
+  .sin-red p { margin: 8px 0 0; font-size: 15px; line-height: 1.45; color: var(--gris); }
+  .sin-red .boton { margin-top: 18px; }
+  .sin-red .consejo { margin-top: 18px; font-size: 13.5px; }
+  .sin-red .de-todos-modos { margin-top: 12px; background: none; border: 0; padding: 8px; font: inherit; font-size: 14px; color: var(--rojo);
+    text-decoration: underline; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -193,6 +234,13 @@
     <svg class="carga-aro" viewBox="0 0 136 136"><circle class="pista" cx="68" cy="68" r="66.5"/><circle class="arco" cx="68" cy="68" r="66.5" stroke-dasharray="91.9 417.8" transform="rotate(-90 68 68)"/></svg>
   </div>
   <span class="oculto">Abriendo la app…</span>
+  <div class="sin-red" hidden>
+    <b>Sin conexión</b>
+    <p id="sin-red-texto">La app necesita internet para abrir. Revisa tus datos o el wifi: en cuanto vuelva la señal, se abre sola.</p>
+    <button type="button" class="boton" id="reintentar">Reintentar</button>
+    <button type="button" class="de-todos-modos" id="de-todos-modos" hidden>Abrir de todos modos</button>
+    <p class="consejo">¿Vas a pasar lista donde no hay señal? Abre la app antes de llegar y déjala abierta.</p>
+  </div>
 </div>
 <main class="pagina">
   <div class="vtr">¡VTR!</div>
@@ -200,29 +248,199 @@
   <div class="sobre">Sección de Jóvenes · RC Guadalajara Norte</div>
   <h1><span class="r">Encuentros</span><span class="g">con Cristo</span></h1>
   <a class="boton" id="entrar" href="./?app">Entrar a la app</a>
-  <section class="tarjeta">
+  <section class="tarjeta" id="poner-icono">
     <b class="t">Pon el ícono en tu celular</b>
-    <div class="paso"><span class="q">iPhone</span><span>En Safari, toca <b>Compartir</b> (el cuadro con la flecha hacia arriba) y luego <b>«Agregar a inicio»</b>.</span></div>
-    <div class="paso"><span class="q">Android</span><span>En Chrome, toca el menú <b>⋮</b> y luego <b>«Agregar a la pantalla principal»</b> (o «Instalar app»).</span></div>
+    <!-- Se ve solo lo que sirve en ese celular y ese navegador (lo escoge el script de abajo). Sin script, se ven los dos. -->
+    <div data-modo="instalar" hidden>
+      <p class="linea" id="instalar-texto">Un toque y queda en tu pantalla de inicio, como cualquier app.</p>
+      <button type="button" class="boton secundario" id="instalar">Instalar la app</button>
+    </div>
+    <div data-modo="instalada" hidden>
+      <p class="hecho" id="instalada-texto">Listo: ya está en tu pantalla de inicio. Ábrela desde el ícono.</p>
+    </div>
+    <ol class="pasos-n" data-modo="iphone" hidden>
+      <li><span>Toca <span class="tecla" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11"/><path d="M8.2 7.3 12 3.5l3.8 3.8"/><path d="M8.5 10H7a1.5 1.5 0 0 0-1.5 1.5v8A1.5 1.5 0 0 0 7 21h10a1.5 1.5 0 0 0 1.5-1.5v-8A1.5 1.5 0 0 0 17 10h-1.5"/></svg></span> <b>Compartir</b>.
+        Si no lo ves, toca primero <span class="tecla" aria-label="el botón de tres puntos"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5.5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="18.5" cy="12" r="1.9"/></svg></span> y luego <b>Compartir</b>.</span></li>
+      <li><span>Toca <span class="tecla" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg></span> <b>«Agregar a inicio»</b>.
+        Si no aparece, baja o toca <b>«Ver más»</b>.</span></li>
+      <li><span>Toca <b>«Agregar»</b>. Si ves <b>«Abrir como app web»</b>, déjalo activado.</span></li>
+    </ol>
+    <div data-modo="otra-app" hidden>
+      <p class="linea" id="otra-app-texto">Desde aquí no se puede poner el ícono. Abre esta página en <b class="nav">Safari</b>:</p>
+      <a class="boton secundario" id="abrir-chrome" href="#" hidden>Abrir en Chrome</a>
+      <button type="button" class="boton secundario" id="copiar">Copiar el link</button>
+      <p class="mini" id="copiado" hidden>Listo, se copió. Abre <span class="nav">Safari</span>, pega el link en la barra de direcciones y sigue los pasos.</p>
+      <input class="link-a-mano" id="link-a-mano" type="text" readonly hidden aria-label="Link de la app">
+    </div>
+    <div data-modo="android" hidden>
+      <p class="linea">En Chrome, toca el menú <b>⋮</b> y luego <b>«Instalar app»</b> o <b>«Agregar a la pantalla principal»</b>.</p>
+    </div>
+    <div data-modo="ambos">
+      <div class="paso"><span class="q">iPhone</span><span>En Safari, toca <b>Compartir</b> (el cuadro con la flecha hacia arriba; si no lo ves, toca primero <b>•••</b>) y luego <b>«Agregar a inicio»</b>.</span></div>
+      <div class="paso"><span class="q">Android</span><span>En Chrome, toca el menú <b>⋮</b> y luego <b>«Instalar app»</b> o <b>«Agregar a la pantalla principal»</b>.</span></div>
+    </div>
   </section>
   <p class="nota">Desde el ícono se abre como app, en pantalla completa. Tus datos y tu PIN siguen igual.</p>
 </main>
 <div class="marca">legionarios de cristo · consagradas · laicos consagrados · reino<br>guadalajara norte</div>
 <script>
+  // Como app: la app adentro, en pantalla completa. Sin internet, en lugar de una pantalla en blanco sale «Sin conexión» con
+  // «Reintentar», y la app se abre sola en cuanto vuelve la señal. Ya abierta, la app nunca se quita: sin señal, ella guarda
+  // sola lo que se hace (como el pase de lista) y lo sube después.
   (function () {
     if (!window.EMBEBER) return;
-    var f = document.createElement('iframe');
-    f.id = 'app';
-    f.title = 'Encuentros con Cristo';
-    // Solo lo que usa la app (copiar y compartir). Sin «referrerpolicy»: la app revisa que esta sea su página de entrada.
-    f.allow = 'clipboard-write; web-share; fullscreen';
-    f.src = window.EMBEBER;
-    // La pantalla de carga se queda encima hasta que la app termina de abrir (y nunca más de 15 segundos).
-    var listo = function () { var c = document.querySelector('.cargando'); if (c) { c.classList.add('listo'); setTimeout(function () { c.remove(); }, 400); } };
-    f.addEventListener('load', listo);
-    setTimeout(listo, 15000);
-    document.body.appendChild(f);
+    var carga = document.querySelector('.cargando');
+    var aviso = carga.querySelector('.sin-red');
+    var texto = document.getElementById('sin-red-texto');
+    var deTodosModos = document.getElementById('de-todos-modos');
+    var TEXTO = texto.textContent;
+    var marco = null, estado = 'nada', intentos = 0, reloj = 0, vigia = 0;
+
+    // ¿Contesta Google? Una petición mínima, sin datos ni cuenta; sin red falla al instante. Sirve para el celular que dice
+    // estar conectado pero no tiene internet (un wifi sin internet, por ejemplo).
+    function contesta() {
+      if (!window.fetch) return Promise.resolve();
+      return fetch('https://script.google.com/favicon.ico?r=' + Date.now(), { mode: 'no-cors', cache: 'no-store', credentials: 'omit' });
+    }
+    function lista() {
+      if (estado !== 'abriendo') return;
+      estado = 'lista';
+      clearTimeout(reloj);
+      carga.classList.add('listo');
+      setTimeout(function () { if (estado === 'lista') carga.classList.add('fuera'); }, 400);
+    }
+    function sinRed() {
+      if (estado === 'lista' || estado === 'sin-red') return;
+      estado = 'sin-red';
+      clearTimeout(reloj);
+      if (marco) { marco.remove(); marco = null; }
+      texto.textContent = intentos > 1 ? 'Todavía no hay señal. ' + TEXTO : TEXTO;
+      // Si el celular dice que sí hay red pero Google no contestó, se puede intentar abrir de todos modos.
+      deTodosModos.hidden = navigator.onLine === false;
+      carga.classList.remove('listo', 'fuera');
+      carga.classList.add('sin-red-on');
+      aviso.hidden = false;
+      vigila();
+    }
+    // Mientras no hay señal, revisa cada 8 segundos (solo con la app a la vista).
+    function vigila() {
+      clearTimeout(vigia);
+      vigia = setTimeout(function () {
+        if (estado !== 'sin-red') return;
+        if (document.hidden || navigator.onLine === false) { vigila(); return; }
+        contesta().then(function () { abrir(); }, vigila);
+      }, 8000);
+    }
+    function abrir(sinRevisar) {
+      if (estado === 'abriendo' || estado === 'lista') return;
+      clearTimeout(vigia);
+      intentos++;
+      if (navigator.onLine === false && !sinRevisar) { estado = 'nada'; sinRed(); return; }
+      estado = 'abriendo';
+      aviso.hidden = true;
+      carga.classList.remove('sin-red-on', 'listo', 'fuera');
+      var este = marco = document.createElement('iframe');
+      este.id = 'app';
+      este.title = 'Encuentros con Cristo';
+      // Solo lo que usa la app (copiar y compartir). Sin «referrerpolicy»: la app revisa que esta sea su página de entrada.
+      este.allow = 'clipboard-write; web-share; fullscreen';
+      este.src = window.EMBEBER;
+      // La pantalla de carga se queda encima hasta que la app termina de abrir y Google contesta (nunca más de 15 segundos).
+      var abrio = false, hayRed = !!sinRevisar;
+      var revisa = function () { if (marco === este && abrio && hayRed) lista(); };
+      este.addEventListener('load', function () { abrio = true; revisa(); });
+      if (!sinRevisar) contesta().then(function () { hayRed = true; revisa(); }, function () { if (marco === este) sinRed(); });
+      reloj = setTimeout(lista, 15000);
+      document.body.appendChild(este);
+    }
+    window.addEventListener('offline', sinRed);
+    window.addEventListener('online', function () { if (estado === 'sin-red') { estado = 'nada'; abrir(); } });
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden && estado === 'sin-red' && navigator.onLine !== false) contesta().then(function () { if (estado === 'sin-red') { estado = 'nada'; abrir(); } }, function () { });
+    });
+    document.getElementById('reintentar').addEventListener('click', function () { estado = 'nada'; abrir(); });
+    deTodosModos.addEventListener('click', function () { estado = 'nada'; abrir(true); });
+    abrir();
   })();
+
+  // Página de entrada: los pasos para poner el ícono, según el celular y el navegador.
+  // - Android (y computadoras con Chrome o Edge): el botón «Instalar la app», en cuanto el navegador lo permite.
+  // - iPhone y iPad en Safari: los tres pasos, con el dibujo de cada botón.
+  // - Dentro de Instagram, Facebook y otras apps, o en otro navegador del iPhone: desde ahí no se puede, así que se ofrece
+  //   abrir la página en Safari o en Chrome (copiar el link).
+  (function () {
+    if (window.EMBEBER) return;
+    var ua = navigator.userAgent || '';
+    var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var android = /Android/.test(ua);
+    var movil = ios || android || /Mobi/.test(ua);
+    var enOtraApp = /FBAN|FBAV|FB_IAB|FBIOS|Instagram|LinkedInApp|Snapchat|TikTok|musical_ly|BytedanceWebview|Line\/|MicroMessenger|Pinterest|GSA\//.test(ua)
+      || (ios && !/Safari\//.test(ua)) || (android && /; wv\)/.test(ua));
+    var otroNavegador = ios && /CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|YaBrowser/.test(ua);
+    var instalada = navigator.standalone === true || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+    var tarjeta = document.getElementById('poner-icono');
+    var modo = '';
+    function muestra(m) {
+      modo = m;
+      var partes = tarjeta.querySelectorAll('[data-modo]');
+      for (var i = 0; i < partes.length; i++) partes[i].hidden = partes[i].getAttribute('data-modo') !== m;
+    }
+    function inicial() {
+      return instalada ? 'instalada' : (enOtraApp || otroNavegador) ? 'otra-app' : ios ? 'iphone' : android ? 'android' : 'ambos';
+    }
+    if (!movil) {
+      document.getElementById('instalar-texto').textContent = 'Un toque y queda instalada en esta computadora.';
+      document.getElementById('instalada-texto').textContent = 'Listo: ya quedó instalada en esta computadora.';
+    }
+    if (instalada) document.getElementById('instalada-texto').textContent = 'Ya la tienes en tu pantalla de inicio. Ábrela desde el ícono.';
+    muestra(inicial());
+
+    // Instalar con un toque
+    function sePuede() { if (window.AVISO_INSTALAR && modo !== 'instalada') muestra('instalar'); }
+    document.addEventListener('se-puede-instalar', sePuede);
+    sePuede();
+    document.getElementById('instalar').addEventListener('click', function () {
+      var aviso = window.AVISO_INSTALAR;
+      if (!aviso) return;
+      window.AVISO_INSTALAR = null;
+      aviso.prompt();
+      aviso.userChoice.then(function (r) { muestra(r && r.outcome === 'accepted' ? 'instalada' : inicial()); }, function () { muestra(inicial()); });
+    });
+    window.addEventListener('appinstalled', function () { muestra('instalada'); });
+
+    // Abrir la página en Safari o en Chrome
+    var link = location.origin + location.pathname;
+    var nav = android ? 'Chrome' : 'Safari';
+    var nombres = tarjeta.querySelectorAll('.nav');
+    for (var i = 0; i < nombres.length; i++) nombres[i].textContent = nav;
+    if (otroNavegador) document.getElementById('otra-app-texto').innerHTML = 'Para poner el ícono, abre esta página en <b>Safari</b>:';
+    if (android) {
+      // En Android, este link abre la página directo en Chrome (y si no está Chrome, en el navegador que haya).
+      var chrome = document.getElementById('abrir-chrome');
+      chrome.href = 'intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' +
+        encodeURIComponent(link) + ';end';
+      chrome.hidden = false;
+    }
+    document.getElementById('copiar').addEventListener('click', function () {
+      var listo = function () { document.getElementById('copiado').hidden = false; };
+      var aMano = function () {
+        // Si el navegador no deja copiar: el link a la vista, ya seleccionado, para copiarlo a mano.
+        var campo = document.getElementById('link-a-mano');
+        campo.value = link;
+        campo.hidden = false;
+        campo.focus();
+        campo.select();
+        try { if (document.execCommand('copy')) listo(); } catch (e) { }
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(listo, aMano);
+      else aMano();
+    });
+  })();
+
+  // La página y sus íconos se guardan en el celular (sw.js), para que el ícono abra al instante, también sin internet.
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () { }); });
+  }
 </script>
 </body>
 </html>

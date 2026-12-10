@@ -3,6 +3,7 @@
   "short_name": "Encuentros con Cristo",
   "description": "App de los Encuentros con Cristo · Sección de Jóvenes del Regnum Christi en Guadalajara Norte.",
   "lang": "es-MX",
+  "id": "/?desde=icono",
   "start_url": "./?desde=icono",
   "scope": "./",
   "display": "standalone",
@@ -12,5 +13,47 @@
     { "src": "icono-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "icono-512.png", "sizes": "512x512", "type": "image/png" },
     { "src": "icono-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Mi camino",
+      "short_name": "Mi camino",
+      "description": "Tu agenda espiritual de hoy",
+      "url": "./?m=camino",
+      "icons": [
+        { "src": "atajo-camino.png", "sizes": "192x192", "type": "image/png" },
+        { "src": "atajo-camino-mask.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" }
+      ]
+    },
+    {
+      "name": "Lecturas de hoy · Para misa",
+      "short_name": "Lecturas de hoy",
+      "description": "Las lecturas de la misa de hoy",
+      "url": "./?m=lecturas",
+      "icons": [
+        { "src": "atajo-lecturas.png", "sizes": "192x192", "type": "image/png" },
+        { "src": "atajo-lecturas-mask.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" }
+      ]
+    },
+    {
+      "name": "Hacer mi check-in del mes",
+      "short_name": "Mi check-in",
+      "description": "El check-in de este mes",
+      "url": "./?m=checkin",
+      "icons": [
+        { "src": "atajo-checkin.png", "sizes": "192x192", "type": "image/png" },
+        { "src": "atajo-checkin-mask.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" }
+      ]
+    },
+    {
+      "name": "Minutas del equipo",
+      "short_name": "Minutas",
+      "description": "Las minutas de tu equipo",
+      "url": "./?m=minutas",
+      "icons": [
+        { "src": "atajo-minutas.png", "sizes": "192x192", "type": "image/png" },
+        { "src": "atajo-minutas-mask.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" }
+      ]
+    }
   ]
 }
