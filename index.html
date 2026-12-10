@@ -440,10 +440,12 @@
     // solo la dirección para mandar avisos a este celular (sin nombre ni datos); la app la guarda para saber a quién avisar.
     // Mensajes que entiende (de la app y de nadie más; siempre con ecc: 1):
     //   hola / avisos-estado          → contesta «estado»: avisos = pedir | activos | permitidos | bloqueados | instalar | no-disponible
-    //   avisos-activar (clave, texto) → la hoja; contesta «estado» (con la suscripción si quedaron activos)
+    //   avisos-activar (clave, texto) → la hoja; contesta «estado» (con la suscripción si quedaron activos).
+    //                                   Con «callado»: solo si ya hay permiso, sin hoja (la app renueva sola los avisos).
     //   avisos-quitar                 → los quita de este celular y contesta «estado»
     //   insignia (numero)             → el numerito del ícono (0 lo quita)
-    // Y le avisa a la app: «ir» (m) cuando tocan un aviso con la app ya abierta.
+    //   instalar                      → abre aquí los pasos para poner el ícono
+    // Si la pregunta trae «id», la respuesta trae el mismo. Y le avisa a la app: «ir» (m) cuando tocan un aviso con la app ya abierta.
     var ORIGEN_APP = /^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/;
     var ua = navigator.userAgent || '';
     var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -515,6 +517,8 @@
       });
     }
     function abreHoja(textoApp, si, no) {
+      // Si ya estaba abierta por otra pregunta, a esa se le contesta «Ahora no» (nadie se queda esperando).
+      if (!hoja.hidden && alNo) { var antes = alNo; alSi = alNo = null; antes(); }
       alSi = si; alNo = no;
       hojaTexto.textContent = typeof textoApp === 'string' && textoApp.trim() ? textoApp.trim().slice(0, 300) : HOJA_TEXTO;
       hojaPaso.hidden = false;
@@ -538,9 +542,13 @@
           // Ya hay permiso: sin preguntar otra vez. Si el celular pide un toque, sale la hoja.
           return suscribir(clave).then(function (sub) {
             responde(estadoPara({ avisos: 'activos', suscripcion: sub.toJSON() }));
-          }, function () { conHoja(d, clave, responde); });
+          }, function () {
+            if (d.callado) responde(estadoPara({ avisos: 'error', motivo: 'suscribir' }));
+            else conHoja(d, clave, responde);
+          });
         }
-        if (s.avisos !== 'pedir') { responde(estadoPara(s)); return; } // instalar, bloqueados o no-disponible: la app explica qué hacer
+        // instalar, bloqueados o no-disponible: la app explica qué hacer. «callado» (la app lo renueva sola): nunca la hoja.
+        if (s.avisos !== 'pedir' || d.callado) { responde(estadoPara(s)); return; }
         conHoja(d, clave, responde);
       });
     }
@@ -598,13 +606,16 @@
       var d = e.data;
       if (!d || typeof d !== 'object' || d.ecc !== 1 || !ORIGEN_APP.test(e.origin) || !deLaApp(e.source)) return;
       var fuente = e.source, origen = e.origin;
-      var responde = function (datos) { datos.ecc = 1; try { fuente.postMessage(datos, origen); } catch (x) { } };
+      // La respuesta lleva el mismo «id» que la pregunta: así la app sabe qué le están contestando.
+      var id = (typeof d.id === 'string' && d.id.length <= 40) || (typeof d.id === 'number' && isFinite(d.id)) ? d.id : null;
+      var responde = function (datos) { datos.ecc = 1; if (id !== null) datos.id = id; try { fuente.postMessage(datos, origen); } catch (x) { } };
       if (d.tipo === 'hola' || d.tipo === 'avisos-estado') {
         app = { ventana: fuente, origen: origen };
         situacion().then(function (s) { responde(estadoPara(s)); });
       } else if (d.tipo === 'avisos-activar') activar(d, responde);
       else if (d.tipo === 'avisos-quitar') quitar(responde);
       else if (d.tipo === 'insignia') insignia(d.numero);
+      else if (d.tipo === 'instalar') location.href = './?instalar'; // los pasos para poner el ícono (iPhone: los avisos solo llegan así)
     });
     // Tocaron un aviso con la app ya abierta: el celular la trae al frente y aquí se le dice a la app a dónde ir (si la app
     // todavía no saludó, se abre otra vez, ya en ese lugar).
