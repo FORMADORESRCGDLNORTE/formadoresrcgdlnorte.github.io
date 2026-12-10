@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Encuentros con Cristo</title>
 <meta name="description" content="App de los Encuentros con Cristo · Sección de Jóvenes del Regnum Christi en Guadalajara Norte.">
-<meta name="apple-mobile-web-app-title" content="Encuentros con Cristo">
-<meta name="application-name" content="Encuentros con Cristo">
+<meta name="apple-mobile-web-app-title" content="Encuentros">
+<meta name="application-name" content="Encuentros">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -18,6 +18,26 @@
 <meta property="og:url" content="https://formadoresrcgdlnorte.github.io/">
 <meta name="twitter:card" content="summary">
 <link rel="apple-touch-icon" href="icono-180.png">
+<!-- iPhone y iPad: al abrir desde el ícono, el logo de la pantalla de carga desde el primer instante (uno por tamaño de pantalla) -->
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="arranque/750x1334.png"><!-- iPhone SE · 8 -->
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="arranque/1242x2208.png"><!-- iPhone 8 Plus -->
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="arranque/1125x2436.png"><!-- iPhone X · XS · 11 Pro · 12 mini · 13 mini -->
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="arranque/828x1792.png"><!-- iPhone XR · 11 -->
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="arranque/1242x2688.png"><!-- iPhone XS Max · 11 Pro Max -->
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="arranque/1170x2532.png"><!-- iPhone 12 · 13 · 14 · 16e -->
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="arranque/1284x2778.png"><!-- iPhone 12/13 Pro Max · 14 Plus -->
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="arranque/1179x2556.png"><!-- iPhone 14 Pro · 15 · 15 Pro · 16 -->
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="arranque/1290x2796.png"><!-- iPhone 14 Pro Max · 15 Plus · 15 Pro Max · 16 Plus -->
+<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="arranque/1206x2622.png"><!-- iPhone 16 Pro · 17 · 17 Pro -->
+<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="arranque/1320x2868.png"><!-- iPhone 16 Pro Max · 17 Pro Max -->
+<link rel="apple-touch-startup-image" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="arranque/1260x2736.png"><!-- iPhone Air -->
+<link rel="apple-touch-startup-image" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="arranque/1488x2266.png"><!-- iPad mini -->
+<link rel="apple-touch-startup-image" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="arranque/1620x2160.png"><!-- iPad 10.2" -->
+<link rel="apple-touch-startup-image" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="arranque/1640x2360.png"><!-- iPad · iPad Air 11" -->
+<link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="arranque/1668x2388.png"><!-- iPad Pro 11" -->
+<link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="arranque/1668x2420.png"><!-- iPad Pro 11" (M4) -->
+<link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="arranque/2048x2732.png"><!-- iPad Pro 12.9" · Air 13" -->
+<link rel="apple-touch-startup-image" media="(device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="arranque/2064x2752.png"><!-- iPad Pro 13" (M4) -->
 <link rel="icon" type="image/png" sizes="32x32" href="icono-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icono-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -40,6 +60,11 @@
       if (standalone) q.set('icono', '1');
       window.EMBEBER = APP + (q.toString() ? '?' + q.toString() : '') + location.hash;
       document.documentElement.className = 'como-app';
+      // La conexión con Google se abre desde ya, mientras se arma la pantalla de carga.
+      var pre = document.createElement('link');
+      pre.rel = 'preconnect';
+      pre.href = 'https://script.google.com';
+      document.head.appendChild(pre);
       limpia();
       return;
     }
@@ -137,6 +162,32 @@
   .sin-red .consejo { margin-top: 18px; font-size: 13.5px; }
   .sin-red .de-todos-modos { margin-top: 12px; background: none; border: 0; padding: 8px; font: inherit; font-size: 14px; color: var(--rojo);
     text-decoration: underline; cursor: pointer; }
+  /* Si tarda: un aviso tranquilo debajo del logo, sin mover el logo de su lugar */
+  .tardando { position: absolute; left: 24px; right: 24px; top: calc(50% + 96px); margin: 0; text-align: center; font-size: 14.5px; line-height: 1.45;
+    color: var(--gris); opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility 0s .6s; pointer-events: none; }
+  .tardando b { display: block; color: var(--texto); font-size: 15.5px; }
+  .tardando.ver { opacity: 1; visibility: visible; transition: opacity .6s ease; }
+  .cargando.sin-red-on .tardando { display: none; }
+  /* Avisos en el celular: la hoja que sube desde abajo, encima de la app */
+  .hoja-fondo { position: fixed; inset: 0; z-index: 5; display: flex; align-items: flex-end; justify-content: center; background: rgba(28,10,14,.42);
+    animation: hoja-aparece .2s ease; }
+  .hoja { width: 100%; max-width: 520px; max-height: 92vh; overflow-y: auto; background: #fff; border-radius: 22px 22px 0 0; text-align: center;
+    padding: 26px 22px calc(16px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -12px 34px -14px rgba(0,0,0,.3); animation: hoja-sube .3s cubic-bezier(.2,.8,.2,1); }
+  .hoja:focus { outline: none; }
+  .hoja button:focus-visible { outline: 3px solid #E2B4BB; outline-offset: 2px; }
+  .hoja-campana { width: 60px; height: 60px; margin: 0 auto 14px; border-radius: 50%; background: #F6EBED; color: var(--rojo); display: grid; place-items: center; }
+  .hoja-campana svg { width: 30px; height: 30px; display: block; }
+  .hoja-titulo { display: block; font-size: 21px; line-height: 1.2; font-weight: 800; color: var(--texto); }
+  .hoja p { margin: 8px 0 0; font-size: 15.5px; line-height: 1.45; color: #4A4A4A; }
+  .hoja .mini { margin-top: 12px; font-size: 13.5px; color: var(--gris); }
+  .hoja .hoja-error { color: var(--rojo); font-weight: 700; }
+  .hoja .boton { margin-top: 18px; }
+  .hoja .boton[disabled] { opacity: .65; cursor: default; }
+  .hoja-no { display: block; width: 100%; margin-top: 4px; padding: 13px; background: none; border: 0; font: inherit; font-size: 16px; font-weight: 700;
+    color: var(--gris); cursor: pointer; }
+  @keyframes hoja-sube { from { transform: translateY(100%); } }
+  @keyframes hoja-aparece { from { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .hoja, .hoja-fondo { animation: none; } .tardando { transition: none; } }
 </style>
 </head>
 <body>
@@ -234,12 +285,25 @@
     <svg class="carga-aro" viewBox="0 0 136 136"><circle class="pista" cx="68" cy="68" r="66.5"/><circle class="arco" cx="68" cy="68" r="66.5" stroke-dasharray="91.9 417.8" transform="rotate(-90 68 68)"/></svg>
   </div>
   <span class="oculto">Abriendo la app…</span>
+  <p class="tardando" id="tardando"><b>Está tardando más de lo normal.</b>Puede ser la señal. Seguimos intentando…</p>
   <div class="sin-red" hidden>
     <b>Sin conexión</b>
     <p id="sin-red-texto">La app necesita internet para abrir. Revisa tus datos o el wifi: en cuanto vuelva la señal, se abre sola.</p>
     <button type="button" class="boton" id="reintentar">Reintentar</button>
     <button type="button" class="de-todos-modos" id="de-todos-modos" hidden>Abrir de todos modos</button>
     <p class="consejo">¿Vas a pasar lista donde no hay señal? Abre la app antes de llegar y déjala abierta.</p>
+  </div>
+</div>
+<!-- Avisos en el celular: la app la pide (desde adentro no se puede pedir el permiso) y aquí se activa con un toque -->
+<div class="hoja-fondo" id="hoja" hidden>
+  <div class="hoja" role="dialog" aria-modal="true" aria-labelledby="hoja-titulo" aria-describedby="hoja-texto" tabindex="-1">
+    <div class="hoja-campana" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8.5a6 6 0 0 1 12 0c0 6.2 2.5 8 2.5 8h-17S6 14.7 6 8.5Z"/><path d="M10.2 20a2 2 0 0 0 3.6 0"/></svg></div>
+    <b class="hoja-titulo" id="hoja-titulo">Avisos en tu celular</b>
+    <p id="hoja-texto">Te avisamos cuando haya algo para ti en la app, aunque la tengas cerrada.</p>
+    <p class="mini" id="hoja-paso">Luego tu celular te pregunta si permites los avisos: toca <b>«Permitir»</b>.</p>
+    <p class="hoja-error" id="hoja-error" hidden></p>
+    <button type="button" class="boton" id="hoja-si">Activar avisos</button>
+    <button type="button" class="hoja-no" id="hoja-no">Ahora no</button>
   </div>
 </div>
 <main class="pagina">
@@ -293,8 +357,9 @@
     var aviso = carga.querySelector('.sin-red');
     var texto = document.getElementById('sin-red-texto');
     var deTodosModos = document.getElementById('de-todos-modos');
+    var tardando = document.getElementById('tardando');
     var TEXTO = texto.textContent;
-    var marco = null, estado = 'nada', intentos = 0, reloj = 0, vigia = 0;
+    var marco = null, estado = 'nada', intentos = 0, reloj = 0, vigia = 0, lento = 0;
 
     // ¿Contesta Google? Una petición mínima, sin datos ni cuenta; sin red falla al instante. Sirve para el celular que dice
     // estar conectado pero no tiene internet (un wifi sin internet, por ejemplo).
@@ -306,6 +371,7 @@
       if (estado !== 'abriendo') return;
       estado = 'lista';
       clearTimeout(reloj);
+      clearTimeout(lento);
       carga.classList.add('listo');
       setTimeout(function () { if (estado === 'lista') carga.classList.add('fuera'); }, 400);
     }
@@ -313,6 +379,8 @@
       if (estado === 'lista' || estado === 'sin-red') return;
       estado = 'sin-red';
       clearTimeout(reloj);
+      clearTimeout(lento);
+      tardando.classList.remove('ver');
       if (marco) { marco.remove(); marco = null; }
       texto.textContent = intentos > 1 ? 'Todavía no hay señal. ' + TEXTO : TEXTO;
       // Si el celular dice que sí hay red pero Google no contestó, se puede intentar abrir de todos modos.
@@ -351,6 +419,10 @@
       este.addEventListener('load', function () { abrio = true; revisa(); });
       if (!sinRevisar) contesta().then(function () { hayRed = true; revisa(); }, function () { if (marco === este) sinRed(); });
       reloj = setTimeout(lista, 15000);
+      // A los 8 segundos, si sigue abriendo, un aviso tranquilo de que la señal va lenta.
+      tardando.classList.remove('ver');
+      clearTimeout(lento);
+      lento = setTimeout(function () { if (marco === este && estado === 'abriendo') tardando.classList.add('ver'); }, 8000);
       document.body.appendChild(este);
     }
     window.addEventListener('offline', sinRed);
@@ -361,6 +433,190 @@
     document.getElementById('reintentar').addEventListener('click', function () { estado = 'nada'; abrir(); });
     deTodosModos.addEventListener('click', function () { estado = 'nada'; abrir(true); });
     abrir();
+
+    // ---- Avisos en el celular (también en el iPhone, sin otra app) ----
+    // La app está adentro y desde ahí el celular no deja pedir permiso para avisos: solo esta página puede, y solo con un
+    // toque aquí mismo. Por eso la app manda un mensaje y aquí sale una hoja con «Activar avisos». Lo que la app recibe es
+    // solo la dirección para mandar avisos a este celular (sin nombre ni datos); la app la guarda para saber a quién avisar.
+    // Mensajes que entiende (de la app y de nadie más; siempre con ecc: 1):
+    //   hola / avisos-estado          → contesta «estado»: avisos = pedir | activos | permitidos | bloqueados | instalar | no-disponible
+    //   avisos-activar (clave, texto) → la hoja; contesta «estado» (con la suscripción si quedaron activos)
+    //   avisos-quitar                 → los quita de este celular y contesta «estado»
+    //   insignia (numero)             → el numerito del ícono (0 lo quita)
+    // Y le avisa a la app: «ir» (m) cuando tocan un aviso con la app ya abierta.
+    var ORIGEN_APP = /^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/;
+    var ua = navigator.userAgent || '';
+    var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var standalone = navigator.standalone === true || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+    var app = null; // la ventana de la app y su origen, en cuanto saluda
+    var hoja = document.getElementById('hoja'), hojaSi = document.getElementById('hoja-si'), hojaNo = document.getElementById('hoja-no');
+    var hojaTexto = document.getElementById('hoja-texto'), hojaPaso = document.getElementById('hoja-paso'), hojaError = document.getElementById('hoja-error');
+    var HOJA_TEXTO = hojaTexto.textContent, alSi = null, alNo = null;
+
+    // ¿El mensaje viene de la app que está aquí adentro? (de su ventana o de una dentro de ella)
+    function deLaApp(w) {
+      for (var i = 0; w && i < 6; i++) {
+        if (marco && w === marco.contentWindow) return true;
+        var p = null;
+        try { p = w.parent; } catch (x) { return false; }
+        if (!p || p === w) return false;
+        w = p;
+      }
+      return false;
+    }
+    function hayAvisos() { return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window; }
+    function sw() { return navigator.serviceWorker.register('sw.js').then(function () { return navigator.serviceWorker.ready; }); }
+    function situacion() {
+      // En el iPhone y el iPad, los avisos solo funcionan con la app abierta desde el ícono.
+      if (ios && !standalone) return Promise.resolve({ avisos: 'instalar' });
+      if (!hayAvisos()) return Promise.resolve({ avisos: 'no-disponible' });
+      if (Notification.permission === 'denied') return Promise.resolve({ avisos: 'bloqueados' });
+      if (Notification.permission !== 'granted') return Promise.resolve({ avisos: 'pedir' });
+      return sw().then(function (reg) { return reg.pushManager.getSubscription(); }).then(function (s) {
+        return s ? { avisos: 'activos', suscripcion: s.toJSON() } : { avisos: 'permitidos' };
+      }, function () { return { avisos: 'no-disponible' }; });
+    }
+    function estadoPara(s) {
+      s.tipo = 'estado';
+      s.plataforma = ios ? 'ios' : /Android/.test(ua) ? 'android' : 'otra';
+      s.icono = standalone;
+      return s;
+    }
+    // La clave de la app (base64url) → bytes. Debe ser una llave P-256 sin comprimir: 65 bytes, el primero 4.
+    function claveBytes(b64) {
+      if (typeof b64 !== 'string' || !/^[A-Za-z0-9_-]{80,100}$/.test(b64)) return null;
+      try {
+        var bin = atob(b64.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((b64.length + 3) % 4));
+        var b = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i);
+        return b.length === 65 && b[0] === 4 ? b : null;
+      } catch (x) { return null; }
+    }
+    function mismaClave(s, clave) {
+      var k = s.options && s.options.applicationServerKey;
+      if (!k) return true;
+      k = new Uint8Array(k);
+      if (k.length !== clave.length) return false;
+      for (var i = 0; i < k.length; i++) if (k[i] !== clave[i]) return false;
+      return true;
+    }
+    function suscribir(clave) {
+      return sw().then(function (reg) {
+        return reg.pushManager.getSubscription().then(function (s) {
+          if (s && !mismaClave(s, clave)) return s.unsubscribe().then(function () { return null; }, function () { return null; });
+          return s;
+        }).then(function (s) { return s || reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: clave }); });
+      });
+    }
+    function permiso() {
+      return new Promise(function (listo) {
+        var r = Notification.requestPermission(listo);
+        if (r && r.then) r.then(listo, function () { listo(Notification.permission); });
+      });
+    }
+    function abreHoja(textoApp, si, no) {
+      alSi = si; alNo = no;
+      hojaTexto.textContent = typeof textoApp === 'string' && textoApp.trim() ? textoApp.trim().slice(0, 300) : HOJA_TEXTO;
+      hojaPaso.hidden = false;
+      hojaError.hidden = true;
+      hojaSi.disabled = false;
+      hojaSi.textContent = 'Activar avisos';
+      hoja.hidden = false;
+      try { hoja.firstElementChild.focus({ preventScroll: true }); } catch (x) { }
+    }
+    function cierraHoja() { hoja.hidden = true; alSi = alNo = null; }
+    hojaSi.addEventListener('click', function () { if (alSi && !hojaSi.disabled) alSi(); });
+    hojaNo.addEventListener('click', function () { var f = alNo; cierraHoja(); if (f) f(); });
+    hoja.addEventListener('click', function (e) { if (e.target === hoja) hojaNo.click(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !hoja.hidden) hojaNo.click(); });
+
+    function activar(d, responde) {
+      var clave = claveBytes(d.clave);
+      if (!clave) { responde(estadoPara({ avisos: 'error', motivo: 'clave' })); return; }
+      situacion().then(function (s) {
+        if (s.avisos === 'activos' || s.avisos === 'permitidos') {
+          // Ya hay permiso: sin preguntar otra vez. Si el celular pide un toque, sale la hoja.
+          return suscribir(clave).then(function (sub) {
+            responde(estadoPara({ avisos: 'activos', suscripcion: sub.toJSON() }));
+          }, function () { conHoja(d, clave, responde); });
+        }
+        if (s.avisos !== 'pedir') { responde(estadoPara(s)); return; } // instalar, bloqueados o no-disponible: la app explica qué hacer
+        conHoja(d, clave, responde);
+      });
+    }
+    function conHoja(d, clave, responde) {
+      // Mientras leen la hoja, se deja todo listo (y se quita una suscripción vieja con otra clave), para que el toque
+      // en «Activar avisos» haga la suscripción en ese mismo instante: el iPhone pide que sea con el toque.
+      var reg = null;
+      sw().then(function (r) {
+        return r.pushManager.getSubscription().then(function (s) {
+          if (s && !mismaClave(s, clave)) return s.unsubscribe().catch(function () { });
+        }).then(function () { reg = r; });
+      }).catch(function () { });
+      abreHoja(d.texto, function () {
+        hojaSi.disabled = true;
+        hojaSi.textContent = 'Activando…';
+        hojaError.hidden = true;
+        // Suscribirse pide el permiso del celular (sale su pregunta); si todavía no estaba lista, primero el permiso.
+        var intento = reg ? reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: clave })
+          : permiso().then(function (p) { if (p !== 'granted') throw new Error('permiso'); return suscribir(clave); });
+        intento.then(function (sub) {
+          cierraHoja();
+          responde(estadoPara({ avisos: 'activos', suscripcion: sub.toJSON(), nuevos: true }));
+        }, function () {
+          var p = Notification.permission;
+          if (p !== 'granted') {
+            cierraHoja();
+            responde(estadoPara({ avisos: p === 'denied' ? 'bloqueados' : 'pedir', cancelado: p !== 'denied' }));
+            return;
+          }
+          // Con permiso pero no se pudo (sin señal, por ejemplo): se queda la hoja para intentar otra vez.
+          hojaPaso.hidden = true;
+          hojaSi.disabled = false;
+          hojaSi.textContent = 'Intentar otra vez';
+          hojaError.textContent = 'No se pudo activar. Revisa tu conexión e inténtalo otra vez.';
+          hojaError.hidden = false;
+        });
+      }, function () { responde(estadoPara({ avisos: 'pedir', cancelado: true })); });
+    }
+    function quitar(responde) {
+      if (!hayAvisos()) { situacion().then(function (s) { responde(estadoPara(s)); }); return; }
+      sw().then(function (reg) { return reg.pushManager.getSubscription(); })
+        .then(function (s) { return s && s.unsubscribe(); })
+        .then(situacion)
+        .then(function (s) { responde(estadoPara(s)); }, function () { responde(estadoPara({ avisos: 'error' })); });
+    }
+    function insignia(n) {
+      n = Math.max(0, Math.min(999, Math.floor(Number(n) || 0)));
+      try {
+        if (n > 0 && navigator.setAppBadge) navigator.setAppBadge(n).catch(function () { });
+        else if (!n && navigator.clearAppBadge) navigator.clearAppBadge().catch(function () { });
+      } catch (x) { }
+    }
+
+    window.addEventListener('message', function (e) {
+      var d = e.data;
+      if (!d || typeof d !== 'object' || d.ecc !== 1 || !ORIGEN_APP.test(e.origin) || !deLaApp(e.source)) return;
+      var fuente = e.source, origen = e.origin;
+      var responde = function (datos) { datos.ecc = 1; try { fuente.postMessage(datos, origen); } catch (x) { } };
+      if (d.tipo === 'hola' || d.tipo === 'avisos-estado') {
+        app = { ventana: fuente, origen: origen };
+        situacion().then(function (s) { responde(estadoPara(s)); });
+      } else if (d.tipo === 'avisos-activar') activar(d, responde);
+      else if (d.tipo === 'avisos-quitar') quitar(responde);
+      else if (d.tipo === 'insignia') insignia(d.numero);
+    });
+    // Tocaron un aviso con la app ya abierta: el celular la trae al frente y aquí se le dice a la app a dónde ir (si la app
+    // todavía no saludó, se abre otra vez, ya en ese lugar).
+    if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', function (e) {
+      var d = e.data;
+      if (!d || d.ecc !== 1 || d.tipo !== 'aviso-tocado' || typeof d.url !== 'string') return;
+      var destino = null;
+      try { destino = new URL(d.url, location.href); } catch (x) { return; }
+      if (destino.origin !== location.origin) return;
+      if (!app) { location.href = destino.href; return; }
+      try { app.ventana.postMessage({ ecc: 1, tipo: 'ir', m: destino.searchParams.get('m') || '' }, app.origen); } catch (x) { }
+    });
   })();
 
   // Página de entrada: los pasos para poner el ícono, según el celular y el navegador.
@@ -440,6 +696,13 @@
   // La página y sus íconos se guardan en el celular (sw.js), para que el ícono abra al instante, también sin internet.
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () { }); });
+    // En la página de entrada, tocar un aviso abre la app donde va el aviso.
+    if (!window.EMBEBER) navigator.serviceWorker.addEventListener('message', function (e) {
+      var d = e.data;
+      if (!d || d.ecc !== 1 || d.tipo !== 'aviso-tocado' || typeof d.url !== 'string') return;
+      try { var destino = new URL(d.url, location.href); if (destino.origin === location.origin) location.href = destino.href; } catch (x) { }
+    });
+    if (navigator.serviceWorker.startMessages) navigator.serviceWorker.startMessages();
   }
 </script>
 </body>

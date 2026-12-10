@@ -1,6 +1,6 @@
 {
   "name": "Encuentros con Cristo",
-  "short_name": "Encuentros con Cristo",
+  "short_name": "Encuentros",
   "description": "App de los Encuentros con Cristo · Sección de Jóvenes del Regnum Christi en Guadalajara Norte.",
   "lang": "es-MX",
   "id": "/?desde=icono",
@@ -15,6 +15,16 @@
     { "src": "icono-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
+    {
+      "name": "Pase de lista",
+      "short_name": "Pase de lista",
+      "description": "El pase de lista de tu Encuentro (responsables)",
+      "url": "./?m=lista",
+      "icons": [
+        { "src": "atajo-lista.png", "sizes": "192x192", "type": "image/png" },
+        { "src": "atajo-lista-mask.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" }
+      ]
+    },
     {
       "name": "Mi camino",
       "short_name": "Mi camino",
