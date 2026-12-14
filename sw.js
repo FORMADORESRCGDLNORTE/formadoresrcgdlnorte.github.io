@@ -1,13 +1,13 @@
 // Encuentros con Cristo · la página del ícono, también sin internet, y los avisos en el celular.
-// Guarda en el celular solo esta página y sus íconos (aquí no hay datos), para que el ícono abra al instante y, sin internet,
+// Guarda en el celular solo esta página, su grabadora y sus íconos (aquí no hay datos), para que el ícono abra al instante y, sin internet,
 // salga «Sin conexión» en lugar de una pantalla en blanco. La app de Google no pasa por aquí: siempre va directo a Google.
 // - La página: primero la de internet (así cada cambio llega de inmediato); si no hay red o tarda más de 3.5 segundos, la guardada.
-// - Los íconos y el manifiesto: los guardados, y por detrás se actualizan para la siguiente vez.
+// - La grabadora (grabadora.js), los íconos y el manifiesto: los guardados, y por detrás se actualizan para la siguiente vez.
 // - Los avisos: los manda la app (desde Google) a este celular; aquí solo se muestran, y al tocarlos se abre la app donde va.
 // Si cambia la lista de ARCHIVOS, cambia también VERSION.
-var VERSION = 'ecc-2';
-var ARCHIVOS = ['./', 'manifest.webmanifest', 'icono-32.png', 'icono-180.png', 'icono-192.png', 'icono-512.png', 'icono-maskable-512.png',
-  'insignia-96.png'];
+var VERSION = 'ecc-3';
+var ARCHIVOS = ['./', 'grabadora.js', 'manifest.webmanifest', 'icono-32.png', 'icono-180.png', 'icono-192.png', 'icono-512.png',
+  'icono-maskable-512.png', 'insignia-96.png'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) {
